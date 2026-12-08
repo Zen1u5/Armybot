@@ -380,8 +380,12 @@ public final class ArmyBot extends JavaPlugin implements Listener, TabCompleter 
             if (skin != null &&
                     !skin.isBlank() &&
                     !skin.equalsIgnoreCase("CHANGE_ME")) {
-                npc.getOrAddTrait(SkinTrait.class).setSkinName(skin);
+                SkinTrait skinTrait = npc.getOrAddTrait(SkinTrait.class);
+                skinTrait.setFetchDefaultSkin(false);
+                skinTrait.setShouldUpdateSkins(false);
+                skinTrait.setSkinName(skin, true);
             }
+            npc.data().setPersistent(NPC.Metadata.REMOVE_FROM_TABLIST, false);
 
             Location spawn = owner.getLocation().clone().add(
                     (i % 5) - 2,
