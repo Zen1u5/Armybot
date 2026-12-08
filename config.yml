@@ -1,0 +1,7 @@
+# Citizens must be installed on the server.
+# Set this to the Minecraft account name whose skin is your solid-black Null skin.
+# This is a skin source name, not the random NPC display name.
+null-skin-player: "CHANGE_ME"
+max-army-size: 100
+# Large NPC armies can cause serious server lag. Increase only after testing.
+formation-spacing: 1.8

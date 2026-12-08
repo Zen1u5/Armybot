@@ -1,0 +1,14 @@
+name: ArmyBot
+version: 1.0.0
+main: com.armybot.ArmyBot
+api-version: '1.21'
+depend: [Citizens]
+commands:
+  armybot:
+    description: Create and command Null-style NPC armies
+    usage: /armybot
+    aliases: [ab]
+permissions:
+  armybot.admin:
+    description: Use all ArmyBot commands
+    default: op
