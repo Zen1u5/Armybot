@@ -1,0 +1,6 @@
+# Citizens must be installed on the server.
+# Put the Java Minecraft username of an account that already wears a completely black skin.
+# Citizens can only fetch a real Minecraft account skin; it cannot invent a signed skin texture.
+null-skin-player: "CHANGE_ME"
+max-army-size: 10000
+formation-spacing: 1.8
