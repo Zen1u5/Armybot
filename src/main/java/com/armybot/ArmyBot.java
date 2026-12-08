@@ -187,9 +187,17 @@ public final class ArmyBot extends JavaPlugin implements Listener, TabCompleter 
                 }
 
                 army.formation = formation;
-
-                player.sendMessage(ChatColor.GREEN +
-                        "Formation changed to " + formation);
+                if (spawned(army).isEmpty()) {
+                    player.sendMessage(ChatColor.YELLOW +
+                            "Formation set to " + formation + ". Spawn your soldiers, then use /armybot follow.");
+                } else {
+                    stopTask(player.getUniqueId());
+                    army.mode = Mode.FOLLOW;
+                    army.target = player.getUniqueId();
+                    startTask(player, army);
+                    player.sendMessage(ChatColor.GREEN +
+                            "Formation changed to " + formation + " and applied immediately.");
+                }
             }
 
             case "follow" -> {
@@ -533,14 +541,25 @@ public final class ArmyBot extends JavaPlugin implements Listener, TabCompleter 
 
         Vector right = new Vector(-forward.getZ(), 0, forward.getX());
 
-        double spacing = Math.max(2.4, getConfig().getDouble(
-                "formation-spacing", 2.6
-        ));
+        // 1.1 blocks between NPC centres leaves roughly half a block of visible gap.
+        // Combat uses the ATTACK task and deliberately skips formation separation.
+        double spacing = 1.1;
+        int columns = switch (army.formation) {
+            case "line" -> Math.max(1, npcs.size());
+            case "square" -> Math.max(1, (int) Math.ceil(Math.sqrt(npcs.size())));
+            default -> Math.min(4, Math.max(1, npcs.size())); // squad
+        };
 
         for (int i = 0; i < npcs.size(); i++) {
-
-            int row = i / 4;
-            int col = (i % 4) - 1;
+            int row;
+            double col;
+            if ("line".equals(army.formation)) {
+                row = 0;
+                col = i - (npcs.size() - 1) / 2.0;
+            } else {
+                row = i / columns;
+                col = (i % columns) - (columns - 1) / 2.0;
+            }
 
             Location desired = commander.getLocation().clone()
                     .subtract(forward.clone().multiply((row + 2) * spacing))
@@ -624,8 +643,7 @@ public final class ArmyBot extends JavaPlugin implements Listener, TabCompleter 
 
     // Move destinations away from nearby soldiers to prevent one-block clumping.
     private Location separatedDestination(NPC self, Location desired, List<NPC> group) {
-        double minDistance = Math.max(2.4,
-                getConfig().getDouble("minimum-soldier-spacing", 2.6));
+        double minDistance = 1.1; // NPC width is about 0.6 blocks: leaves ~0.5 blocks between them.
         double minDistanceSquared = minDistance * minDistance;
         Location result = desired.clone();
 
