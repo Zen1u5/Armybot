@@ -477,7 +477,7 @@ public final class ArmyBot extends JavaPlugin implements Listener, TabCompleter 
 
                         case PROTECT -> protectArmy(army);
 
-                        case GUARD -> guardArmy(army);
+                        case GUARD -> guardArmy(owner, army);
                     }
 
                 },
