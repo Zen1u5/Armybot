@@ -1,6 +1,0 @@
-# Citizens must be installed on the server.
-# Set this to the Minecraft account username whose skin is your solid-black Null skin.
-# The skin is fetched before NPC spawn; use a valid Java account name.
-null-skin-player: "CHANGE_ME"
-max-army-size: 10000
-formation-spacing: 1.8
